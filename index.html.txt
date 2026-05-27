@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANCHAIN GLOBAL COIN</title>
+
+<style>
+
+body{
+background:#0f172a;
+font-family:Arial;
+margin:0;
+padding:20px;
+color:white;
+}
+
+.container{
+max-width:500px;
+margin:auto;
+}
+
+.card{
+background:#111827;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+h1{
+text-align:center;
+margin-bottom:30px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:10px;
+border:none;
+border-radius:10px;
+font-size:16px;
+box-sizing:border-box;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+background:#7c3aed;
+color:white;
+font-size:16px;
+margin-top:10px;
+cursor:pointer;
+}
+
+button:hover{
+opacity:0.9;
+}
+
+.google{
+background:#2563eb;
+}
+
+.balance{
+font-size:32px;
+font-weight:bold;
+margin-top:10px;
+color:#22c55e;
+}
+
+.wallet{
+word-break:break-all;
+background:#1f2937;
+padding:10px;
+border-radius:10px;
+font-size:14px;
+}
+
+.qr{
+width:100%;
+border-radius:10px;
+margin-top:10px;
+}
+
+.copy{
+background:#059669;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>ANCHAIN GLOBAL COIN</h1>
+
+<div class="card">
+
+<h2>Login / Register</h2>
+
+<input type="text" placeholder="Nomor HP">
+
+<input type="password" placeholder="Password">
+
+<button>Login</button>
+
+<button class="google">
+Login dengan Google
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Deposit QRIS</h2>
+
+<input type="number" id="usd" value="10" min="10">
+
+<button onclick="generateCode()">
+Request Kode Pembayaran
+</button>
+
+<p>
+Kode Unik:
+<b id="kode">-</b>
+</p>
+
+<p>
+Total Bayar:
+<b id="total">-</b>
+</p>
+
+<img
+class="qr"
+src="https://upload.wikimedia.org/wikipedia/commons/8/80/QR_code.png"
+>
+
+<h3>Upload Bukti Transfer</h3>
+
+<input type="file">
+
+<button>Kirim Bukti</button>
+
+</div>
+
+<div class="card">
+
+<h2>Deposit Solana</h2>
+
+<p class="wallet">
+HHC1ZrK38bB2GCx29dg5VcDhzB2Yh2J5FW4T2dmT5aFR
+</p>
+
+<button class="copy" onclick="copyWallet()">
+Copy Wallet
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Saldo User</h2>
+
+<div class="balance">
+$120.50
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function generateCode(){
+
+const usd =
+document.getElementById('usd').value;
+
+const rate = 16000;
+
+const random =
+Math.floor(100 + Math.random() * 900);
+
+const total =
+(usd * rate) + random;
+
+document.getElementById('kode')
+.innerText = random;
+
+document.getElementById('total')
+.innerText =
+'Rp ' + total.toLocaleString('id-ID');
+
+}
+
+function copyWallet(){
+
+navigator.clipboard.writeText(
+'HHC1ZrK38bB2GCx29dg5VcDhzB2Yh2J5FW4T2dmT5aFR'
+);
+
+alert('Wallet copied');
+
+}
+
+</script>
+
+</body>
+</html>
